@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { MapPin, Phone, Mail, Heart, Star, Instagram } from 'lucide-react'
 
@@ -8,7 +9,7 @@ export default function Home() {
       {/* Navigation Header */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-muted">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="text-3xl font-black tracking-tighter">DRIP</div>
+          <Image src="/drip-logo.png" alt="DRIP Streetwear Logo" width={120} height={80} className="h-16 w-auto" />
           <nav className="hidden md:flex items-center gap-8">
             <Link href="#products" className="hover:text-accent transition-colors">Collections</Link>
             <Link href="#contact" className="hover:text-accent transition-colors">Contact</Link>
