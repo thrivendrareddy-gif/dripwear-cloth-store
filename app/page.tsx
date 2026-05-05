@@ -5,10 +5,9 @@ import { MapPin, Phone, Mail, Heart, Star, Instagram } from 'lucide-react'
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-foreground bg-white">
-      <div className="min-h-screen">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-muted">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <Image src="/drip-logo.png" alt="DRIP Streetwear Logo" width={120} height={80} className="h-16 w-auto" />
           <nav className="hidden md:flex items-center gap-8">
@@ -19,7 +18,7 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 via-white to-gray-50">
+      <section className="relative overflow-hidden bg-gradient-to-b from-background via-secondary to-background">
         <div className="max-w-7xl mx-auto px-4 py-24 md:py-40">
           <div className="space-y-8 text-center">
             <div className="inline-block px-4 py-2 bg-muted rounded-full text-sm tracking-wider">
@@ -54,7 +53,7 @@ export default function Home() {
       </section>
 
       {/* Featured Products Section */}
-      <section id="products" className="py-20 md:py-32 bg-white">
+      <section id="products" className="py-20 md:py-32 bg-background">
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-16">
             <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
@@ -68,30 +67,9 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* Product 1 */}
             <div className="group cursor-pointer">
-              <div className="relative aspect-square rounded-lg mb-4 overflow-hidden group-hover:shadow-lg transition-shadow">
-                <Image src="/urban-style.jpg" alt="Urban Style Core Collection" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+              <div className="bg-gradient-to-br from-muted to-secondary aspect-square rounded-lg mb-4 flex items-center justify-center text-muted-foreground text-center p-4 group-hover:shadow-lg transition-shadow">
+                <div className="text-4xl font-black">Urban Style</div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Core Collection</h3>
-              <p className="text-muted-foreground">Essential pieces for everyday street culture</p>
-            </div>
-
-            {/* Product 2 */}
-            <div className="group cursor-pointer">
-              <div className="relative aspect-square rounded-lg mb-4 overflow-hidden group-hover:shadow-lg transition-shadow">
-                <Image src="/limited-drops.jpg" alt="Limited Drops Exclusive Releases" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Exclusive Releases</h3>
-              <p className="text-muted-foreground">Premium limited edition streetwear pieces</p>
-            </div>
-
-            {/* Product 3 */}
-            <div className="group cursor-pointer">
-              <div className="relative aspect-square rounded-lg mb-4 overflow-hidden group-hover:shadow-lg transition-shadow">
-                <Image src="/accessories.jpg" alt="Accessories Complete The Look" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Complete The Look</h3>
-              <p className="text-muted-foreground">Hats, bags, and essentials to elevate your fit</p>
-            </div>
               <h3 className="text-xl font-bold mb-2">Core Collection</h3>
               <p className="text-muted-foreground">Essential pieces for everyday street culture</p>
             </div>
@@ -118,7 +96,7 @@ export default function Home() {
       </section>
 
       {/* Social Proof & Testimonials */}
-      <section className="py-20 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-32 bg-secondary">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
@@ -154,7 +132,7 @@ export default function Home() {
 
           {/* Testimonials */}
           <div className="space-y-6">
-            <div className="bg-white p-8 rounded-lg border border-gray-200">
+            <div className="bg-background p-8 rounded-lg border border-border">
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-accent text-accent" />
@@ -166,7 +144,7 @@ export default function Home() {
               <p className="font-bold">Arjun K. - Bangalore</p>
             </div>
 
-            <div className="bg-white p-8 rounded-lg border border-gray-200">
+            <div className="bg-background p-8 rounded-lg border border-border">
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-accent text-accent" />
@@ -178,7 +156,7 @@ export default function Home() {
               <p className="font-bold">Rohan M. - Bangalore</p>
             </div>
 
-            <div className="bg-white p-8 rounded-lg border border-gray-200">
+            <div className="bg-background p-8 rounded-lg border border-border">
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-accent text-accent" />
@@ -194,7 +172,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section with Working Links */}
-      <section id="contact" className="py-20 md:py-32 bg-white">
+      <section id="contact" className="py-20 md:py-32 bg-background">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
@@ -341,7 +319,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-      </div>
     </main>
   )
 }
