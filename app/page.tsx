@@ -5,9 +5,10 @@ import { MapPin, Phone, Mail, Heart, Star, Instagram } from 'lucide-react'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen text-foreground" style={{ backgroundImage: 'url(/streetwear-bg.jpg)', backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <div className="min-h-screen bg-black/70">
       {/* Navigation Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-muted">
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur border-b border-muted/30">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <Image src="/drip-logo.png" alt="DRIP Streetwear Logo" width={120} height={80} className="h-16 w-auto" />
           <nav className="hidden md:flex items-center gap-8">
@@ -319,6 +320,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </div>
     </main>
   )
 }
