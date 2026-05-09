@@ -92,6 +92,27 @@ export default function Home() {
               <h3 className="text-xl font-bold mb-2">Complete The Look</h3>
               <p className="text-muted-foreground">Hats, bags, and essentials to elevate your fit</p>
             </div>
+              <h3 className="text-xl font-bold mb-2">Core Collection</h3>
+              <p className="text-muted-foreground">Essential pieces for everyday street culture</p>
+            </div>
+
+            {/* Product 2 */}
+            <div className="group cursor-pointer">
+              <div className="bg-gradient-to-br from-accent/20 to-accent/5 aspect-square rounded-lg mb-4 flex items-center justify-center text-accent text-center p-4 group-hover:shadow-lg transition-shadow">
+                <div className="text-4xl font-black">Limited Drops</div>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Exclusive Releases</h3>
+              <p className="text-muted-foreground">Premium limited edition streetwear pieces</p>
+            </div>
+
+            {/* Product 3 */}
+            <div className="group cursor-pointer">
+              <div className="bg-gradient-to-br from-muted/50 to-secondary/70 aspect-square rounded-lg mb-4 flex items-center justify-center text-foreground text-center p-4 group-hover:shadow-lg transition-shadow">
+                <div className="text-4xl font-black">Accessories</div>
+              </div>
+              <h3 className="text-xl font-bold mb-2">Complete The Look</h3>
+              <p className="text-muted-foreground">Hats, bags, and essentials to elevate your fit</p>
+            </div>
           </div>
         </div>
       </section>
