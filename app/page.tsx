@@ -232,8 +232,8 @@ export default function Home() {
               <p className="text-muted-foreground">Curated vintage and retro-inspired pieces</p>
             </div>
           </div>
-        </div>
-          
+
+          {/* Collection Categories */}
           <div className="grid md:grid-cols-3 gap-8">
             {/* Product 1 */}
             <div className="group cursor-pointer">
