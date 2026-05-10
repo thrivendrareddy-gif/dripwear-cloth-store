@@ -16,8 +16,8 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
   const handleWhatsAppOrder = () => {
     const message = `Hi! I'd like to order:\n\n${items
-      .map((item) => `${item.name} (${item.size}) x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString()}`)
-      .join('\n')}\n\nTotal: ₹${total.toLocaleString()}\n\nPlease confirm availability and delivery details.`
+      .map((item) => `${item.name} (${item.size}) x${item.quantity}`)
+      .join('\n')}\n\nPlease confirm availability and delivery details.`
     const encodedMessage = encodeURIComponent(message)
     window.open(`https://wa.me/918019624282?text=${encodedMessage}`, '_blank')
   }
@@ -73,9 +73,6 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     <div>
                       <h3 className="font-bold text-sm">{item.name}</h3>
                       <p className="text-xs text-muted-foreground">Size: {item.size}</p>
-                      <p className="text-sm font-bold text-accent mt-1">
-                        ₹{(item.price * item.quantity).toLocaleString()}
-                      </p>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -113,10 +110,6 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
         {/* Footer */}
         {items.length > 0 && (
           <div className="border-t border-border p-4 space-y-3">
-            <div className="flex justify-between text-lg font-bold">
-              <span>Total:</span>
-              <span className="text-accent">₹{total.toLocaleString()}</span>
-            </div>
             <Button
               onClick={handleWhatsAppOrder}
               className="w-full bg-accent hover:bg-accent/90 text-accent-foreground py-6 text-base"

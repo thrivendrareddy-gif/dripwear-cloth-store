@@ -11,9 +11,8 @@ interface ProductModalProps {
     id: string
     name: string
     image: string
-    price: number
     category: string
-    description: string
+    description?: string
   }
   isOpen: boolean
   onClose: () => void
@@ -31,7 +30,7 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
     addItem({
       id: product.id,
       name: product.name,
-      price: product.price,
+      price: 0,
       image: product.image,
       quantity,
       size: selectedSize,
@@ -79,9 +78,8 @@ export function ProductModal({ product, isOpen, onClose }: ProductModalProps) {
             {/* Product Details */}
             <div className="flex flex-col justify-between">
               <div>
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold text-accent">₹{product.price}</span>
-                  <span className="text-sm text-muted-foreground">{product.category}</span>
+                <div className="mb-4">
+                  <span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{product.category}</span>
                 </div>
 
                 <p className="text-muted-foreground mb-6 leading-relaxed">

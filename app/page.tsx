@@ -85,21 +85,21 @@ export default function Home() {
           {/* Featured Products Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
             {[
-              { id: '1', name: 'Gray Stripes', image: '/product-1-gray-stripes.png', price: 799, category: 'Classic Essentials' },
-              { id: '2', name: 'Crude Blue', image: '/product-2-crude-blue.png', price: 899, category: 'Graphic Tees' },
-              { id: '3', name: 'Crude Navy', image: '/product-3-crude-navy.png', price: 899, category: 'Graphic Tees' },
-              { id: '4', name: 'Urban Brown', image: '/product-4-urban-brown.png', price: 849, category: 'Distressed Prints' },
-              { id: '5', name: 'Arterre', image: '/product-5-arterre-gray.png', price: 1199, category: 'Designer Collab' },
-              { id: '6', name: 'Track Jacket', image: '/product-6-track-jacket.png', price: 1499, category: 'Vintage Vibes' },
-              { id: '7', name: 'H&M Yellow', image: '/product-7-hm-yellow.png', price: 749, category: 'Bright Essentials' },
-              { id: '8', name: 'White Polo', image: '/product-8-polo-white.png', price: 899, category: 'Premium Polos' },
-              { id: '9', name: 'Umbro Beige', image: '/product-9-umbro-beige.png', price: 799, category: 'Retro Sports' },
-              { id: '10', name: 'Nike Gray', image: '/product-10-nike-gray.png', price: 649, category: 'Sports Classics' },
-              { id: '11', name: 'Maverick Racing', image: '/product-11-maverick-racing.png', price: 949, category: 'Vintage Graphics' },
-              { id: '12', name: 'Brandiameg', image: '/product-12-brandiameg-orange.png', price: 1099, category: 'Gothic Prints' },
-              { id: '13', name: 'Organic', image: '/product-13-organic-gray.png', price: 799, category: 'Distressed Tees' },
-              { id: '14', name: 'Spiritual', image: '/product-14-spiritual-green.png', price: 949, category: 'Premium Prints' },
-              { id: '15', name: 'Fleetwood Mac', image: '/product-15-fleetwood-cream.png', price: 999, category: 'Band Tees' },
+              { id: '1', name: 'Gray Stripes', image: '/product-1-gray-stripes.png', category: 'Classic Essentials' },
+              { id: '2', name: 'Crude Blue', image: '/product-2-crude-blue.png', category: 'Graphic Tees' },
+              { id: '3', name: 'Crude Navy', image: '/product-3-crude-navy.png', category: 'Graphic Tees' },
+              { id: '4', name: 'Urban Brown', image: '/product-4-urban-brown.png', category: 'Distressed Prints' },
+              { id: '5', name: 'Arterre', image: '/product-5-arterre-gray.png', category: 'Designer Collab' },
+              { id: '6', name: 'Track Jacket', image: '/product-6-track-jacket.png', category: 'Vintage Vibes' },
+              { id: '7', name: 'H&M Yellow', image: '/product-7-hm-yellow.png', category: 'Bright Essentials' },
+              { id: '8', name: 'White Polo', image: '/product-8-polo-white.png', category: 'Premium Polos' },
+              { id: '9', name: 'Umbro Beige', image: '/product-9-umbro-beige.png', category: 'Retro Sports' },
+              { id: '10', name: 'Nike Gray', image: '/product-10-nike-gray.png', category: 'Sports Classics' },
+              { id: '11', name: 'Maverick Racing', image: '/product-11-maverick-racing.png', category: 'Vintage Graphics' },
+              { id: '12', name: 'Brandiameg', image: '/product-12-brandiameg-orange.png', category: 'Gothic Prints' },
+              { id: '13', name: 'Organic', image: '/product-13-organic-gray.png', category: 'Distressed Tees' },
+              { id: '14', name: 'Spiritual', image: '/product-14-spiritual-green.png', category: 'Premium Prints' },
+              { id: '15', name: 'Fleetwood Mac', image: '/product-15-fleetwood-cream.png', category: 'Band Tees' },
             ].map((product) => (
               <div
                 key={product.id}
@@ -116,7 +116,7 @@ export default function Home() {
                   />
                 </div>
                 <h3 className="text-sm font-bold mb-1">{product.name}</h3>
-                <p className="text-xs text-muted-foreground">₹{product.price}</p>
+                <p className="text-xs text-muted-foreground">{product.category}</p>
               </div>
             ))}
           </div>
