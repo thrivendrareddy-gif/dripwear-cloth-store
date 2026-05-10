@@ -1,9 +1,18 @@
+'use client'
+
 import Link from 'next/link'
 import Image from 'next/image'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { MapPin, Phone, Mail, Heart, Star, Instagram } from 'lucide-react'
+import { MapPin, Phone, Mail, Heart, Star, Instagram, ShoppingCart } from 'lucide-react'
+import { ProductModal } from '@/components/ProductModal'
+import { CartDrawer } from '@/components/CartDrawer'
+import { useCart } from '@/app/contexts/CartContext'
 
 export default function Home() {
+  const { itemCount } = useCart()
+  const [selectedProduct, setSelectedProduct] = useState<any>(null)
+  const [isCartOpen, setIsCartOpen] = useState(false)
   return (
     <main className="min-h-screen text-foreground" style={{ backgroundImage: 'url(/streetwear-bg.jpg)', backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="min-h-screen bg-black/70">
@@ -15,6 +24,14 @@ export default function Home() {
             <Link href="#products" className="hover:text-accent transition-colors">Collections</Link>
             <Link href="#contact" className="hover:text-accent transition-colors">Contact</Link>
           </nav>
+          <button onClick={() => setIsCartOpen(true)} className="relative p-2 hover:bg-secondary rounded-lg transition-colors">
+            <ShoppingCart size={24} className="text-accent" />
+            {itemCount > 0 && (
+              <span className="absolute top-0 right-0 bg-accent text-accent-foreground text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                {itemCount}
+              </span>
+            )}
+          </button>
         </div>
       </header>
 
@@ -67,140 +84,41 @@ export default function Home() {
 
           {/* Featured Products Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
-            {/* Product 1 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-1-gray-stripes.png" alt="Gray Stripes Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            {[
+              { id: '1', name: 'Gray Stripes', image: '/product-1-gray-stripes.png', price: 799, category: 'Classic Essentials' },
+              { id: '2', name: 'Crude Blue', image: '/product-2-crude-blue.png', price: 899, category: 'Graphic Tees' },
+              { id: '3', name: 'Crude Navy', image: '/product-3-crude-navy.png', price: 899, category: 'Graphic Tees' },
+              { id: '4', name: 'Urban Brown', image: '/product-4-urban-brown.png', price: 849, category: 'Distressed Prints' },
+              { id: '5', name: 'Arterre', image: '/product-5-arterre-gray.png', price: 1199, category: 'Designer Collab' },
+              { id: '6', name: 'Track Jacket', image: '/product-6-track-jacket.png', price: 1499, category: 'Vintage Vibes' },
+              { id: '7', name: 'H&M Yellow', image: '/product-7-hm-yellow.png', price: 749, category: 'Bright Essentials' },
+              { id: '8', name: 'White Polo', image: '/product-8-polo-white.png', price: 899, category: 'Premium Polos' },
+              { id: '9', name: 'Umbro Beige', image: '/product-9-umbro-beige.png', price: 799, category: 'Retro Sports' },
+              { id: '10', name: 'Nike Gray', image: '/product-10-nike-gray.png', price: 649, category: 'Sports Classics' },
+              { id: '11', name: 'Maverick Racing', image: '/product-11-maverick-racing.png', price: 949, category: 'Vintage Graphics' },
+              { id: '12', name: 'Brandiameg', image: '/product-12-brandiameg-orange.png', price: 1099, category: 'Gothic Prints' },
+              { id: '13', name: 'Organic', image: '/product-13-organic-gray.png', price: 799, category: 'Distressed Tees' },
+              { id: '14', name: 'Spiritual', image: '/product-14-spiritual-green.png', price: 949, category: 'Premium Prints' },
+              { id: '15', name: 'Fleetwood Mac', image: '/product-15-fleetwood-cream.png', price: 999, category: 'Band Tees' },
+            ].map((product) => (
+              <div
+                key={product.id}
+                onClick={() => setSelectedProduct(product)}
+                className="group cursor-pointer"
+              >
+                <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    width={200}
+                    height={200}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                  />
+                </div>
+                <h3 className="text-sm font-bold mb-1">{product.name}</h3>
+                <p className="text-xs text-muted-foreground">₹{product.price}</p>
               </div>
-              <h3 className="text-sm font-bold mb-1">Gray Stripes</h3>
-              <p className="text-xs text-muted-foreground">Classic Essentials</p>
-            </div>
-
-            {/* Product 2 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-2-crude-blue.png" alt="Crude Blue Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Crude Blue</h3>
-              <p className="text-xs text-muted-foreground">Graphic Tees</p>
-            </div>
-
-            {/* Product 3 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-3-crude-navy.png" alt="Crude Navy Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Crude Navy</h3>
-              <p className="text-xs text-muted-foreground">Graphic Tees</p>
-            </div>
-
-            {/* Product 4 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-4-urban-brown.png" alt="Urban Brown Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Urban Brown</h3>
-              <p className="text-xs text-muted-foreground">Distressed Prints</p>
-            </div>
-
-            {/* Product 5 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-5-arterre-gray.png" alt="Arterre Studios" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Arterre</h3>
-              <p className="text-xs text-muted-foreground">Designer Collab</p>
-            </div>
-
-            {/* Product 6 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-6-track-jacket.png" alt="Track Jacket" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Track Jacket</h3>
-              <p className="text-xs text-muted-foreground">Vintage Vibes</p>
-            </div>
-
-            {/* Product 7 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-7-hm-yellow.png" alt="H&M Yellow Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">H&M Yellow</h3>
-              <p className="text-xs text-muted-foreground">Bright Essentials</p>
-            </div>
-
-            {/* Product 8 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-8-polo-white.png" alt="White Polo" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">White Polo</h3>
-              <p className="text-xs text-muted-foreground">Premium Polos</p>
-            </div>
-
-            {/* Product 9 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-9-umbro-beige.png" alt="Umbro Beige" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Umbro Beige</h3>
-              <p className="text-xs text-muted-foreground">Retro Sports</p>
-            </div>
-
-            {/* Product 10 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-10-nike-gray.png" alt="Nike Gray Tee" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Nike Gray</h3>
-              <p className="text-xs text-muted-foreground">Sports Classics</p>
-            </div>
-
-            {/* Product 11 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-11-maverick-racing.png" alt="Maverick Racing" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Maverick Racing</h3>
-              <p className="text-xs text-muted-foreground">Vintage Graphics</p>
-            </div>
-
-            {/* Product 12 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-12-brandiameg-orange.png" alt="Brandiameg Orange" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Brandiameg</h3>
-              <p className="text-xs text-muted-foreground">Gothic Prints</p>
-            </div>
-
-            {/* Product 13 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-13-organic-gray.png" alt="Organic Gray" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Organic</h3>
-              <p className="text-xs text-muted-foreground">Distressed Tees</p>
-            </div>
-
-            {/* Product 14 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-14-spiritual-green.png" alt="Spiritual Green" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Spiritual</h3>
-              <p className="text-xs text-muted-foreground">Premium Prints</p>
-            </div>
-
-            {/* Product 15 */}
-            <div className="group cursor-pointer">
-              <div className="aspect-square rounded-lg mb-3 overflow-hidden bg-secondary flex items-center justify-center group-hover:shadow-lg transition-all">
-                <Image src="/product-15-fleetwood-cream.png" alt="Fleetwood Mac" width={200} height={200} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
-              </div>
-              <h3 className="text-sm font-bold mb-1">Fleetwood Mac</h3>
-              <p className="text-xs text-muted-foreground">Band Tees</p>
-            </div>
+            ))}
           </div>
 
           {/* Collection Categories */}
@@ -490,6 +408,18 @@ export default function Home() {
         </div>
       </footer>
       </div>
+
+      {/* Product Modal */}
+      {selectedProduct && (
+        <ProductModal
+          product={selectedProduct}
+          isOpen={!!selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
+
+      {/* Cart Drawer */}
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
     </main>
   )
 }
