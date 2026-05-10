@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { AdminProvider } from '@/app/contexts/AdminContext'
+import { CartProvider } from '@/app/contexts/CartContext'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -38,10 +39,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark bg-background">
       <body className="font-sans antialiased bg-background text-foreground">
-        <AdminProvider>
-          {children}
-          {process.env.NODE_ENV === 'production' && <Analytics />}
-        </AdminProvider>
+        <CartProvider>
+          <AdminProvider>
+            {children}
+            {process.env.NODE_ENV === 'production' && <Analytics />}
+          </AdminProvider>
+        </CartProvider>
       </body>
     </html>
   )
